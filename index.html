@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>個人電影收藏庫</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #121212; color: #F3F4F6; }
+    .movie-card { background-color: #1E1E1E; transition: transform 0.2s, box-shadow 0.2s; }
+    .movie-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+    .gold-text { color: #F5C518; }
+  </style>
+</head>
+<body class="min-h-screen p-6 md:p-12">
+  <div class="max-w-6xl mx-auto">
+    <!-- 頁面標題 -->
+    <header class="mb-10 text-center">
+      <h1 class="text-4xl font-bold mb-2">🎬 我的私人電影收藏庫</h1>
+      <p class="text-gray-400">記錄每一部觸動心靈的影像故事</p>
+    </header>
+
+    <!-- 電影卡片網格 -->
+    <main id="movie-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- 內容會透過 JavaScript 動態載入 -->
+    </main>
+  </div>
+
+  <!-- 引入資料並渲染頁面 -->
+  <script src="movies.js"></script>
+  <script>
+    const grid = document.getElementById('movie-grid');
+    
+    MOVIES_DATA.forEach(movie => {
+      const card = document.createElement('div');
+      card.className = 'movie-card rounded-xl overflow-hidden border border-gray-800 flex flex-col cursor-pointer';
+      card.onclick = () => {
+        window.location.href = `movie.html?id=${movie.id}`;
+      };
+
+      card.innerHTML = `
+        <div class="h-64 overflow-hidden relative">
+          <img src="${movie.poster}" alt="${movie.title}" class="w-full h-full object-cover">
+          <div class="absolute top-3 right-3 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full text-sm font-bold gold-text flex items-center gap-1">
+            ⭐ ${movie.rating}
+          </div>
+        </div>
+        <div class="p-5 flex flex-col flex-grow">
+          <div class="flex items-center justify-between text-xs text-gray-400 mb-2">
+            <span>${movie.year} · ${movie.director}</span>
+          </div>
+          <h2 class="text-xl font-bold mb-1">${movie.title}</h2>
+          <p class="text-xs text-gray-500 italic mb-3">${movie.originalTitle}</p>
+          <p class="text-sm text-gray-300 mb-4 flex-grow line-clamp-2">${movie.summary}</p>
+          <div class="flex flex-wrap gap-1.5 mt-auto">
+            ${movie.tags.map(tag => `<span class="bg-gray-800 text-gray-300 text-xs px-2.5 py-1 rounded-md">#${tag}</span>`).join('')}
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>

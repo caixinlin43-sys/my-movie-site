@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>電影詳細介紹</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #121212; color: #F3F4F6; }
+    .gold-text { color: #F5C518; }
+  </style>
+</head>
+<body class="min-h-screen p-6 md:p-12">
+  <div class="max-w-4xl mx-auto">
+    <!-- 返回首頁按鈕 -->
+    <a href="index.html" class="inline-flex items-center gap-2 text-gray-400 hover:text-white mb-8 transition-colors">
+      ← 返回電影列表
+    </a>
+
+    <!-- 電影詳細內容區 -->
+    <main id="movie-detail" class="bg-[#1E1E1E] rounded-2xl overflow-hidden border border-gray-800 shadow-2xl p-6 md:p-10">
+      <!-- 內容會透過 JavaScript 填入 -->
+    </main>
+  </div>
+
+  <script>
+    // 模擬資料庫
+    const MOVIES_DATA = [
+      {
+        id: "inception",
+        title: "全面啟動",
+        originalTitle: "Inception",
+        year: 2010,
+        director: "克里斯多福·諾蘭",
+        rating: 9.3,
+        tags: ["科幻", "懸疑", "動作"],
+        poster: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=80",
+        summary: "潛入夢境的犯罪手法，分不清是現實還是夢境的頂級科幻神作。",
+        review: "諾蘭對時間與夢境的解構簡直是藝術。層層夢境的交疊剪輯讓人屏息，尤其是音樂一下，整個人起雞皮疙瘩。結局的那顆陀螺，更是留給影迷一輩子討論的經典。",
+        quotes: "「我們必須往下潛。」"
+      },
+      {
+        id: "spirited-away",
+        title: "神隱少女",
+        originalTitle: "千と千尋の神隠し",
+        year: 2001,
+        director: "宮崎駿",
+        rating: 9.4,
+        tags: ["動畫", "奇幻", "成長"],
+        poster: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=600&q=80",
+        summary: "一段在神祕奇幻世界中尋找自我、找回勇氣的成長冒險。",
+        review: "宮崎駿的吉卜力巔峰之作。每一個妖怪角色都有血有肉，油屋的場景華麗又帶點詭譎。在溫馨的故事背後，其實也反映了現代社會對貪婪的反思，百看不厭。",
+        quotes: "「不管前方的路有多苦，只要走的方向正確，不管多麼崎嶇，都比站在原地更接近幸福。」"
+      },
+      {
+        id: "interstellar",
+        title: "星際效應",
+        originalTitle: "Interstellar",
+        year: 2014,
+        director: "克里斯多福·諾蘭",
+        rating: 9.5,
+        tags: ["科幻", "劇情", "太空"],
+        poster: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
+        summary: "為了拯救人類未來，一組太空人穿過蟲洞尋找新家園的壯闊旅程。",
+        review: "結合了硬派科學（相對論、黑洞）與極度深厚的情感核心。父女之間的愛跨越了時空維度，配樂大師漢斯·季默的管風琴音樂更是將宇宙的浩瀚與孤獨感推向極致。",
+        quotes: "「我們會找到辦法的，我們一直都在這。」"
+      }
+    ];
+
+    // 取得網址列的參數（例如 ?id=inception）
+    const urlParams = new URLSearchParams(window.location.search);
+    const movieId = urlParams.get('id');
+
+    // 在資料中尋找對應的電影
+    const movie = MOVIES_DATA.find(m => m.id === movieId);
+    const container = document.getElementById('movie-detail');
+
+    if (movie) {
+      document.title = `${movie.title} - 電影介紹`;
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+          <div class="rounded-xl overflow-hidden shadow-lg h-96 md:h-full">
+            <img src="${movie.poster}" alt="${movie.title}" class="w-full h-full object-cover">
+          </div>
+          <div class="md:col-span-2 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm text-gray-400">${movie.year} · 導演：${movie.director}</span>
+                <span class="bg-black/50 px-3 py-1 rounded-full text-sm font-bold gold-text">⭐ ${movie.rating} / 10</span>
+              </div>
+              <h1 class="text-3xl md:text-4xl font-bold mb-1">${movie.title}</h1>
+              <p class="text-sm text-gray-500 italic mb-4">${movie.originalTitle}</p>
+              
+              <div class="flex flex-wrap gap-2 mb-6">
+                ${movie.tags.map(tag => `<span class="bg-gray-800 text-gray-300 text-xs px-3 py-1 rounded-md">#${tag}</span>`).join('')}
+              </div>
+
+              <div class="mb-6 p-4 bg-black/30 rounded-xl border-l-4 border-[#F5C518]">
+                <p class="text-gray-300 italic">"${movie.quotes}"</p>
+              </div>
+
+              <h2 class="text-lg font-semibold mb-2 text-gray-200">💡 觀影心得與推薦</h2>
+              <p class="text-gray-300 leading-relaxed mb-6">${movie.review}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      container.innerHTML = `
+        <div class="text-center py-12">
+          <h2 class="text-2xl font-bold mb-2">找不到此電影</h2>
+          <p class="text-gray-400 mb-6">可能網址有誤或該電影已被移除。</p>
+          <a href="index.html" class="bg-[#F5C518] text-black font-bold px-6 py-2 rounded-lg">回到首頁</a>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
